@@ -11,7 +11,7 @@ function LoadingSpinner({ size = 'md', text = 'Loading...' }) {
   return (
     <div className="flex flex-col items-center justify-center py-8">
       <Loader2 className={`${sizeClasses[size]} animate-spin text-blue-600`} />
-      {text && <p className="mt-4 text-gray-600">{text}</p>}
+      {text && <p className="mt-4 text-gray-600 dark:text-gray-400">{text}</p>}
     </div>
   );
 }

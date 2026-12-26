@@ -114,8 +114,8 @@ function Dashboard() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="mt-2 text-gray-600">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Dashboard</h1>
+        <p className="mt-2 text-gray-600 dark:text-gray-400">
           Overview aktivitas scanning email phishing
         </p>
       </div>
@@ -127,14 +127,14 @@ function Dashboard() {
           return (
             <div
               key={card.title}
-              className="bg-gray-50 rounded-xl shadow-md p-6 border border-gray-200 hover:shadow-lg transition-shadow"
+              className="bg-gray-50 dark:bg-gray-900 rounded-xl shadow-md p-6 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">
+                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                     {card.title}
                   </p>
-                  <p className="text-3xl font-bold text-gray-900 mt-2">
+                  <p className="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-2">
                     {card.value}
                   </p>
                 </div>
@@ -144,7 +144,7 @@ function Dashboard() {
               </div>
               {/* Progress bar visual */}
               <div className="mt-4">
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                   <div
                     className={`bg-${card.color}-500 h-2 rounded-full transition-all`}
                     style={{
@@ -159,19 +159,19 @@ function Dashboard() {
       </div>
 
       {/* Recent Activity Section */}
-      <div className="bg-gray-50 rounded-xl shadow-md p-6 border border-gray-200">
+      <div className="bg-gray-50 dark:bg-gray-900 rounded-xl shadow-md p-6 border border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-gray-900">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">
             <TrendingUp className="inline h-5 w-5 mr-2" />
             Aktivitas Terbaru
           </h2>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             Last 24h: {stats?.recent_24h || 0} scans
           </p>
         </div>
 
         {recentActivity.length === 0 ? (
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-gray-500 dark:text-gray-400">
             <Mail className="h-12 w-12 mx-auto mb-4 opacity-50" />
             <p>Belum ada aktivitas terbaru</p>
             <p className="text-sm mt-2">Upload email untuk memulai scanning</p>
@@ -180,25 +180,25 @@ function Dashboard() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-2 text-sm font-medium text-gray-600">
+                <tr className="border-b border-gray-200 dark:border-gray-700">
+                  <th className="text-left py-2 text-sm font-medium text-gray-600 dark:text-gray-400">
                     File Name
                   </th>
-                  <th className="text-left py-2 text-sm font-medium text-gray-600">
+                  <th className="text-left py-2 text-sm font-medium text-gray-600 dark:text-gray-400">
                     Status
                   </th>
-                  <th className="text-left py-2 text-sm font-medium text-gray-600">
+                  <th className="text-left py-2 text-sm font-medium text-gray-600 dark:text-gray-400">
                     Time
                   </th>
-                  <th className="text-right py-2 text-sm font-medium text-gray-600">
+                  <th className="text-right py-2 text-sm font-medium text-gray-600 dark:text-gray-400">
                     Action
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {recentActivity.map((record) => (
-                  <tr key={record.id} className="hover:bg-gray-50">
-                    <td className="py-3 text-sm text-gray-900">
+                  <tr key={record.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <td className="py-3 text-sm text-gray-900 dark:text-gray-100">
                       {record.filename}
                     </td>
                     <td className="py-3">
@@ -214,7 +214,7 @@ function Dashboard() {
                         {record.verdict}
                       </span>
                     </td>
-                    <td className="py-3 text-sm text-gray-600">
+                    <td className="py-3 text-sm text-gray-600 dark:text-gray-400">
                       <Clock className="inline h-3 w-3 mr-1" />
                       {formatRelativeTime(record.scanned_at)}
                     </td>

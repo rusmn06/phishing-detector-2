@@ -79,19 +79,19 @@ function ScanEmail() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Scan Email</h1>
-        <p className="mt-2 text-gray-600">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Scan Email</h1>
+        <p className="mt-2 text-gray-600 dark:text-gray-400">
           Upload file .eml untuk analisis phishing lengkap
         </p>
       </div>
 
       {/* Upload Area */}
       {!result && (
-        <div className="bg-white rounded-xl shadow-md p-8 border-2 border-dashed border-gray-300">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-8 border-2 border-dashed border-gray-300 dark:border-gray-600">
           <div
             {...getRootProps()}
             className={`text-center cursor-pointer transition-colors ${
-              isDragActive ? 'bg-sky-50 border-sky-500' : 'hover:bg-gray-50'
+              isDragActive ? 'bg-sky-50 border-sky-500' : 'hover:bg-gray-50 dark:hover:bg-gray-700'
             }`}
           >
             <input {...getInputProps()} />
@@ -106,10 +106,10 @@ function ScanEmail() {
             ) : (
               <div className="py-12">
                 <Upload className="h-16 w-16 mx-auto text-gray-400 mb-4" />
-                <p className="text-lg font-semibold text-gray-700 mb-2">
+                <p className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">
                   Drop file .eml di sini, atau klik untuk memilih
                 </p>
-                <p className="text-sm text-gray-500 mb-4">
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
                   ✓ Format: .eml &nbsp;|&nbsp; ✓ Maksimal: 10 MB
                 </p>
                 <button className="px-6 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition-colors">
@@ -126,8 +126,8 @@ function ScanEmail() {
                 <div className="flex items-center">
                   <FileText className="h-6 w-6 text-sky-600 mr-3" />
                   <div>
-                    <p className="font-semibold text-gray-900">{file.name}</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="font-semibold text-gray-900 dark:text-gray-100">{file.name}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
                       {(file.size / 1024).toFixed(2)} KB
                     </p>
                   </div>
@@ -162,7 +162,7 @@ function ScanEmail() {
               </button>
               <button
                 onClick={handleReset}
-                className="px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors"
+                className="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-300 transition-colors"
               >
                 Reset
               </button>
@@ -179,7 +179,7 @@ function ScanEmail() {
       )}
 
       {/* Tips Section */}
-      <div className="bg-gray-100 border border-gray-200 rounded-xl p-6">
+      <div className="bg-gray-100 dark:bg-gray-700 border border-gray-200 dark:border-gray-700 rounded-xl p-6">
         <h3 className="font-semibold text-egray-950 mb-3 flex items-center">
           <AlertCircle className="h-5 w-5 mr-2" />
           Tips:
@@ -195,7 +195,7 @@ function ScanEmail() {
       {result && (
         <div className="space-y-6">
           {/* Verdict Banner */}
-          <div className="bg-white rounded-xl shadow-md p-6 border-l-4 border-sky-300">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 border-l-4 border-sky-300">
             <div className="flex items-center justify-between mb-4">
               <VerdictBadge verdict={result.verdict} />
               <button
@@ -209,11 +209,11 @@ function ScanEmail() {
           </div>
 
           {/* Risk Score */}
-          <div className="bg-white rounded-xl shadow-md p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
               Skor Risiko: {result.risk_score}/100
             </h3>
-            <div className="w-full bg-gray-200 rounded-full h-4">
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4">
               <div
                 className={`h-4 rounded-full transition-all ${
                   result.risk_score >= 70
@@ -225,7 +225,7 @@ function ScanEmail() {
                 style={{ width: `${result.risk_score}%` }}
               />
             </div>
-            <p className="text-sm text-gray-600 mt-2">
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
               {result.risk_score >= 70
                 ? '⚠️ Risiko tinggi - Email ini sangat berbahaya!'
                 : result.risk_score >= 40
@@ -235,34 +235,34 @@ function ScanEmail() {
           </div>
 
           {/* Email Information */}
-          <div className="bg-white rounded-xl shadow-md p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
               Informasi Email
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-gray-600">Dari:</p>
-                <p className="font-medium text-gray-900">{result.details.from_domain || 'N/A'}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Dari:</p>
+                <p className="font-medium text-gray-900 dark:text-gray-100">{result.details.from_domain || 'N/A'}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-600">Domain:</p>
-                <p className="font-medium text-gray-900">{result.from_domain || 'N/A'}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Domain:</p>
+                <p className="font-medium text-gray-900 dark:text-gray-100">{result.from_domain || 'N/A'}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-600">Subjek:</p>
-                <p className="font-medium text-gray-900">{result.email_subject || 'N/A'}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Subjek:</p>
+                <p className="font-medium text-gray-900 dark:text-gray-100">{result.email_subject || 'N/A'}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-600">URL Ditemukan:</p>
-                <p className="font-medium text-gray-900">{result.details.urls_found || 0}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">URL Ditemukan:</p>
+                <p className="font-medium text-gray-900 dark:text-gray-100">{result.details.urls_found || 0}</p>
               </div>
             </div>
           </div>
 
           {/* Risk Factors */}
           {result.risk_factors && result.risk_factors.length > 0 && (
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
                 Faktor Risiko
               </h3>
               <ul className="space-y-2">
@@ -275,7 +275,7 @@ function ScanEmail() {
                     ) : (
                       <AlertCircle className="h-5 w-5 text-yellow-600 mr-3 mt-0.5 flex-shrink-0" />
                     )}
-                    <span className="text-gray-700">{factor}</span>
+                    <span className="text-gray-700 dark:text-gray-300">{factor}</span>
                   </li>
                 ))}
               </ul>
@@ -284,8 +284,8 @@ function ScanEmail() {
 
           {/* URLs Detected */}
           {result.details.url_analysis?.threats && result.details.url_analysis.threats.length > 0 && (
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
                 URL Terdeteksi
               </h3>
               <ul className="space-y-2">
@@ -306,12 +306,12 @@ function ScanEmail() {
 
           {/* Preview Content */}
           {result.sanitized_body_preview && (
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
                 Preview Konten
               </h3>
               <div 
-                className={`border border-gray-200 rounded-lg p-4 bg-gray-50 transition-all duration-300 ${
+                className={`border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900 transition-all duration-300 ${
                   showPreview ? 'max-h-none' : 'max-h-48'
                 } overflow-y-auto`}
               >
@@ -342,13 +342,13 @@ function ScanEmail() {
 
           {/* Authentication Details */}
           {result.details.authentication && (
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
                 Analisis Otentikasi
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-4 border rounded-lg">
-                  <p className="text-sm text-gray-600 mb-1">SPF</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">SPF</p>
                   <div className="flex items-center">
                     {result.details.authentication.spf?.status === 'pass' ? (
                       <CheckCircle className="h-5 w-5 text-green-600 mr-2" />
@@ -361,7 +361,7 @@ function ScanEmail() {
                   </div>
                 </div>
                 <div className="p-4 border rounded-lg">
-                  <p className="text-sm text-gray-600 mb-1">DMARC</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">DMARC</p>
                   <div className="flex items-center">
                     {result.details.authentication.dmarc?.status === 'pass' ? (
                       <CheckCircle className="h-5 w-5 text-green-600 mr-2" />
@@ -374,7 +374,7 @@ function ScanEmail() {
                   </div>
                 </div>
                 <div className="p-4 border rounded-lg">
-                  <p className="text-sm text-gray-600 mb-1">DKIM</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">DKIM</p>
                   <div className="flex items-center">
                     {result.details.authentication.dkim?.status === 'not_checked' ? (
                       <AlertCircle className="h-5 w-5 text-yellow-600 mr-2" />

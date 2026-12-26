@@ -232,8 +232,8 @@ const API_BASE_URL = 'http://<IP_VM>/api/v1';
 ```bash
 cd /var/www/phishing-scanner/frontend
 
-npm install
-npm run build
+pnpm install --frozen-lockfile
+pnpm build
 
 # Hasil build tersimpan di: frontend/dist/
 ls dist/  # Pastikan ada index.html dan folder assets/
@@ -516,8 +516,8 @@ pip install -r requirements.txt
 
 # Rebuild frontend (jika ada perubahan kode React)
 cd ../frontend
-npm install
-npm run build
+pnpm install --frozen-lockfile
+pnpm build
 
 # Fix permission & restart
 sudo chown -R www-data:www-data /var/www/phishing-scanner

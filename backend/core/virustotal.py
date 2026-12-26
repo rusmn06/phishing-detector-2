@@ -42,9 +42,9 @@ class VirusTotalAdapter:
         for warning in rate_limit_status.get("warnings", []):
             logger.warning(f"VirusTotal: {warning}")
         
-        # Record request
-        await quota_manager.record_request("virustotal")
-        
+        # Quota dicatat setelah respons sukses (200/404) di bawah,
+        # agar kegagalan API/timeout tidak membakar quota.
+
         # Proceed dengan API call
         if not url:
             return {"error": "No URL provided"}
@@ -57,6 +57,7 @@ class VirusTotalAdapter:
                 response = await client.get(endpoint, headers=self.headers)
                 
                 if response.status_code == 200:
+                    await quota_manager.record_request("virustotal")
                     data = response.json()
                     attributes = data.get("data", {}).get("attributes", {})
                     last_analysis_stats = attributes.get("last_analysis_stats", {})
@@ -82,6 +83,7 @@ class VirusTotalAdapter:
                     }
                     
                 elif response.status_code == 404:
+                    await quota_manager.record_request("virustotal")
                     return {
                         "url": url,
                         "status": "unknown",
@@ -129,20 +131,21 @@ class VirusTotalAdapter:
         threats = []
         rate_limited_count = 0
         
-        for url in urls_to_check:
+        for idx, url in enumerate(urls_to_check):
             result = await self.check_url(url)
-            
+
             if result.get("status") == "rate_limited":
                 rate_limited_count += 1
                 logger.warning(f"Rate limited for URL: {url}")
                 # Stop jika rate limited
                 break
-            
+
             if result.get("status") in ["malicious", "suspicious"]:
                 threats.append(result)
-            
-            # ⭐ DELAY ANTAR REQUEST UNTUK HORMATI RATE LIMIT ⭐
-            await asyncio.sleep(15)  # 15 detik antar request (4 request/menit)
+
+            # Delay hanya di antara request (bukan setelah request terakhir)
+            if idx < len(urls_to_check) - 1:
+                await asyncio.sleep(15)  # 15 detik antar request (4 request/menit)
         
         return {
             "total_urls": len(urls_to_check),

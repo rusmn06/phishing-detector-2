@@ -5,13 +5,16 @@
 
 import axios from 'axios';
 
-// Base URL ke backend API
-const API_BASE_URL = 'http://localhost:8000/api/v1';
+// Base URL ke backend API (override via VITE_API_BASE_URL di frontend/.env)
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+
+// Scan VirusTotal menunggu ~15 dtk antar-URL (maks 4 URL) -> butuh timeout jauh lebih panjang
+const SCAN_TIMEOUT = 180000; // 3 menit, khusus endpoint scan
 
 // Create axios instance
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 30000, // 30 detik timeout
+  timeout: 30000, // 30 detik timeout (umum)
   headers: {
     'Content-Type': 'application/json',
   },
@@ -85,11 +88,12 @@ export const scanEmail = (file) => {
   formData.append('file', file);
   return api.post('/scan', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: SCAN_TIMEOUT,
   });
 };
 
 export const scanURL = (url) => {
-  return api.post('/scan-url', { url });
+  return api.post('/scan-url', { url }, { timeout: SCAN_TIMEOUT });
 };
 
 export const getDashboardStats = () => {

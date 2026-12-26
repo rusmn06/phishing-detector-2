@@ -153,8 +153,8 @@ API docs tersedia di: `http://localhost:8000/api/v1/docs`
 # Di terminal baru
 cd frontend
 
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Frontend berjalan di: `http://localhost:5173`

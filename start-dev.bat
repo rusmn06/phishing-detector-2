@@ -8,7 +8,7 @@ start "Backend" cmd /k "cd backend && .venv\Scripts\activate && uvicorn main:app
 timeout /t 3
 
 :: Start Frontend in new window
-start "Frontend" cmd /k "cd frontend && npm run dev"
+start "Frontend" cmd /k "cd frontend && pnpm dev"
 
 echo ✅ Both servers started!
 echo 🌐 Backend: http://localhost:8000

@@ -1,19 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { Shield, Mail, Link as LinkIcon, History, LayoutDashboard } from 'lucide-react';
+import { Shield, Mail, Link as LinkIcon, History, LayoutDashboard, Sun, Moon } from 'lucide-react';
 
 function Layout() {
   const location = useLocation();
-  
+  const [dark, setDark] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
+
+  const toggleDark = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch (e) {}
+  };
+
   // Helper untuk menentukan active state
   const isActive = (path) => {
-    return location.pathname === path 
+    return location.pathname === path
       ? 'bg-sky-600 text-gray-100 border-sky-300'
-      : 'text-gray-950 hover:bg-gray-100 border-transparent';
+      : 'text-gray-950 hover:bg-gray-100 dark:hover:bg-gray-700 border-transparent';
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
       {/* Top Navbar */}
       <nav className="bg-emerald-600 shadow-md border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -56,6 +66,14 @@ function Layout() {
                 <History className="h-5 w-5 mr-2" />
                 History
               </Link>
+              <button
+                onClick={toggleDark}
+                title={dark ? 'Mode terang' : 'Mode gelap'}
+                aria-label={dark ? 'Mode terang' : 'Mode gelap'}
+                className="flex items-center px-3 py-2 rounded-lg text-gray-950 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              >
+                {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              </button>
             </div>
           </div>
         </div>

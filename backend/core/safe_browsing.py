@@ -39,9 +39,9 @@ async def check_urls_safe_browsing(urls: List[str]) -> Dict[str, Any]:
     for warning in rate_limit_status.get("warnings", []):
         logger.warning(f"Google Safe Browsing: {warning}")
     
-    # Record request (1 request bisa check multiple URLs)
-    await quota_manager.record_request("google_safe_browsing")
-    
+    # Quota dicatat setelah request berhasil (lihat handler 200 di bawah),
+    # agar kegagalan API/timeout tidak membakar quota.
+
     # Batasi URLs per request
     MAX_URLS_PER_REQUEST = 500
     urls_to_check = urls[:MAX_URLS_PER_REQUEST]
@@ -75,6 +75,7 @@ async def check_urls_safe_browsing(urls: List[str]) -> Dict[str, Any]:
             )
             
             if response.status_code == 200:
+                await quota_manager.record_request("google_safe_browsing")
                 data = response.json()
                 threats = data.get("matches", [])
                 

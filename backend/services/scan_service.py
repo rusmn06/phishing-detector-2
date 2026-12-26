@@ -9,8 +9,7 @@ from sqlalchemy.orm import Session
 
 from core.email_parser import parse_eml_file
 from core.analysis import analyze_authenticity
-from core.safe_browsing import check_urls_safe_browsing
-from core.virustotal import virustotal_adapter
+from core.threat_detector import check_url_threats
 from utils.sanitizer import sanitize_html
 from database import ScanHistory
 from models import URLScanRequest, URLScanResult
@@ -52,7 +51,8 @@ class ScanService:
         # Analyze URLs
         urls = parsed_email.get("urls", [])
         self.logger.info(f"Found {len(urls)} URLs in email")
-        url_threat_results = await check_urls_safe_browsing(urls)
+        # Honor URL_THREAT_PROVIDER (virustotal / google_safe_browsing / both)
+        url_threat_results = await check_url_threats(urls)
         
         # Calculate risk score
         risk_analysis = self._calculate_risk_score(auth_results, url_threat_results)
@@ -95,7 +95,7 @@ class ScanService:
         self.logger.info(f"Starting URL scan for: {request.url}")
         
         # Check URL using threat detector
-        url_threat_results = await virustotal_adapter.check_urls([request.url])
+        url_threat_results = await check_url_threats([request.url])
         
         # Calculate risk score
         risk_score = 0

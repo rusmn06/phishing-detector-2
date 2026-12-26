@@ -40,7 +40,7 @@ const verdictConfig = {
   },
   unknown: {
     color: 'gray',
-    bg: 'bg-gray-100',
+    bg: 'bg-gray-100 dark:bg-gray-700',
     text: 'text-gray-800',
     border: 'border-gray-500',
     icon: AlertCircle,

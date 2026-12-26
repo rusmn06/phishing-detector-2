@@ -71,8 +71,8 @@ function ScanURL() {
       case 'malicious': return 'text-red-600 bg-red-100 border-red-500';
       case 'suspicious': return 'text-yellow-600 bg-yellow-100 border-yellow-500';
       case 'clean': return 'text-green-600 bg-green-100 border-green-500';
-      case 'unknown': return 'text-gray-600 bg-gray-100 border-gray-500';
-      default: return 'text-gray-600 bg-gray-100 border-gray-500';
+      case 'unknown': return 'text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 border-gray-500';
+      default: return 'text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 border-gray-500';
     }
   };
 
@@ -80,19 +80,19 @@ function ScanURL() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Scan URL</h1>
-        <p className="mt-2 text-gray-600">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Scan URL</h1>
+        <p className="mt-2 text-gray-600 dark:text-gray-400">
           Cek link mencurigakan untuk deteksi phishing/malware
         </p>
       </div>
 
       {/* Input Area */}
       {!result && (
-        <div className="bg-white rounded-xl shadow-md p-6 border border-gray-200">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 border border-gray-200 dark:border-gray-700">
           <div className="space-y-4">
             {/* URL Input */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 URL yang ingin dicek
               </label>
               <div className="flex gap-2">
@@ -104,7 +104,7 @@ function ScanURL() {
                     onChange={(e) => setUrl(e.target.value)}
                     onKeyPress={handleKeyPress}
                     placeholder="https://example.com/login"
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition-colors"
                     disabled={loading}
                   />
                 </div>
@@ -141,7 +141,7 @@ function ScanURL() {
             )}
 
             {/* Tips */}
-            <div className="bg-gray-100 border border-gray-200 rounded-lg p-4">
+            <div className="bg-gray-100 dark:bg-gray-700 border border-gray-200 dark:border-gray-700 rounded-lg p-4">
               <h4 className="font-semibold text-egray-950 mb-3 flex items-center">
                 <AlertCircle className="h-5 w-5 mr-2" />
                 Tips:
@@ -160,7 +160,7 @@ function ScanURL() {
       {result && (
         <div className="space-y-6">
           {/* Verdict Banner */}
-          <div className="bg-white rounded-xl shadow-md p-6 border-l-4 border-sky-300">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 border-l-4 border-sky-300">
             <div className="flex items-center justify-between mb-4">
               <VerdictBadge verdict={result.verdict} />
               <button
@@ -175,11 +175,11 @@ function ScanURL() {
           </div>
 
           {/* Risk Score */}
-          <div className="bg-white rounded-xl shadow-md p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
               Skor Risiko: {result.risk_score}/100
             </h3>
-            <div className="w-full bg-gray-200 rounded-full h-4">
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4">
               <div
                 className={`h-4 rounded-full transition-all ${
                   result.risk_score >= 70
@@ -191,7 +191,7 @@ function ScanURL() {
                 style={{ width: `${result.risk_score}%` }}
               />
             </div>
-            <p className="text-sm text-gray-600 mt-2">
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
               {result.risk_score >= 70
                 ? '⚠️ Risiko tinggi - URL ini berbahaya!'
                 : result.risk_score >= 40
@@ -201,15 +201,15 @@ function ScanURL() {
           </div>
 
           {/* URL Info */}
-          <div className="bg-white rounded-xl shadow-md p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
               Informasi URL
             </h3>
             <div className="space-y-3">
               <div className="flex items-start">
                 <LinkIcon className="h-5 w-5 text-gray-400 mr-3 mt-1 flex-shrink-0" />
                 <div>
-                  <p className="text-sm text-gray-600">URL:</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">URL:</p>
                   <a
                     href={result.url}
                     target="_blank"
@@ -224,8 +224,8 @@ function ScanURL() {
               <div className="flex items-center">
                 <Shield className="h-5 w-5 text-gray-400 mr-3 flex-shrink-0" />
                 <div>
-                  <p className="text-sm text-gray-600">Provider:</p>
-                  <p className="font-medium text-gray-900 capitalize">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Provider:</p>
+                  <p className="font-medium text-gray-900 dark:text-gray-100 capitalize">
                     {result.provider?.replace('_', ' ') || 'VirusTotal'}
                   </p>
                 </div>
@@ -235,8 +235,8 @@ function ScanURL() {
 
           {/* VirusTotal Details */}
           {result.details && result.details.status !== 'no_urls' && (
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">
                 Analisis VirusTotal
               </h3>
               
@@ -275,30 +275,30 @@ function ScanURL() {
                     </p>
                     <p className="text-xs text-green-700">Harmless</p>
                   </div>
-                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200 text-center">
-                    <p className="text-2xl font-bold text-gray-600">
+                  <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 text-center">
+                    <p className="text-2xl font-bold text-gray-600 dark:text-gray-400">
                       {result.details.threats[0].total_engines || 'N/A'}
                     </p>
-                    <p className="text-xs text-gray-700">Total Engines</p>
+                    <p className="text-xs text-gray-700 dark:text-gray-300">Total Engines</p>
                   </div>
                 </div>
               )}
 
               {/* Reputation Score */}
               {result.details.threats?.[0]?.reputation !== undefined && (
-                <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                  <p className="text-sm text-gray-600 mb-1">Reputation Score:</p>
+                <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Reputation Score:</p>
                   <div className="flex items-center">
                     <div className={`text-lg font-bold ${
                       result.details.threats[0].reputation < 0 
                         ? 'text-red-600' 
                         : result.details.threats[0].reputation > 0 
                         ? 'text-green-600' 
-                        : 'text-gray-600'
+                        : 'text-gray-600 dark:text-gray-400'
                     }`}>
                       {result.details.threats[0].reputation}
                     </div>
-                    <span className="text-sm text-gray-500 ml-2">
+                    <span className="text-sm text-gray-500 dark:text-gray-400 ml-2">
                       (Semakin tinggi semakin terpercaya)
                     </span>
                   </div>
@@ -308,12 +308,12 @@ function ScanURL() {
               {/* Categories */}
               {result.details.threats?.[0]?.categories && Object.keys(result.details.threats[0].categories).length > 0 && (
                 <div className="mt-4">
-                  <p className="text-sm text-gray-600 mb-2">Kategori:</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">Kategori:</p>
                   <div className="flex flex-wrap gap-2">
                     {Object.values(result.details.threats[0].categories).map((cat, idx) => (
                       <span 
                         key={idx}
-                        className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm"
+                        className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm"
                       >
                         {cat}
                       </span>
@@ -348,7 +348,7 @@ function ScanURL() {
               href={result.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors flex items-center justify-center"
+              className="flex-1 px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-300 transition-colors flex items-center justify-center"
             >
               <ExternalLink className="h-5 w-5 mr-2" />
               Buka URL (Hati-hati!)

@@ -19,7 +19,7 @@ async def async_check_spf(domain: str, timeout: float = 5.0) -> Dict[str, Any]:
     if not domain:
         return {"status": "n/a", "reason": "No domain provided"}
     
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     resolver = create_resilient_resolver(timeout)
     
     def run_spf_check(d):
@@ -45,7 +45,7 @@ async def async_check_dmarc(domain: str, timeout: float = 5.0) -> Dict[str, Any]
     if not domain:
         return {"status": "n/a", "reason": "No domain provided"}
     
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     resolver = create_resilient_resolver(timeout)
     
     def run_dmarc_check(d):

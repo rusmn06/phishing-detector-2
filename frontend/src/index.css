@@ -1,7 +1,18 @@
 @import "tailwindcss";
 
+/* Dark mode berbasis class .dark pada <html> (bukan media query) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Custom styles */
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #f9fafb;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #111827;
 }
